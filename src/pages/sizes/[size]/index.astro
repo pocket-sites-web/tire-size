@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { getSizes, dims, yearHref, type Size, type YearPage } from '../../../lib/data';
+import { getSizes, thinSizeSlugs, dims, yearHref, type Size, type YearPage } from '../../../lib/data';
 import { amazonUrl } from '../../../lib/site';
 export function getStaticPaths() {
   return getSizes().map((e) => ({ params: { size: e.size.slug }, props: e }));
@@ -20,7 +20,7 @@ const rows = [...byModel.values()]
 const title = `${s.code} Tire Size: Dimensions & Which Cars Use It`;
 const description = `${s.code} tires are ${d.diameterIn} in tall and ${d.widthIn} in wide on a ${s.rim} in wheel. See which ${rows.length > 1 ? `${rows.length} models` : 'cars'} came with ${s.code} from the factory.`;
 ---
-<Base title={title} description={description}>
+<Base title={title} description={description} noindex={thinSizeSlugs().has(s.slug)}>
   <section>
     <p class="crumbs"><a href="/sizes/">Tire sizes</a> / {s.code}</p>
     <h1>{s.code} Tire Size</h1>

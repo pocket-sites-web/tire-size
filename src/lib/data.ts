@@ -192,6 +192,15 @@ export function getSizes(): { size: Size; uses: YearPage[] }[] {
   return [...map.values()].sort((a, b) => bySize(a.size.code, b.size.code));
 }
 
+/** Size pages that fewer than 3 models use: little more than a dimensions table, so kept out of
+ *  Google (noindex + left out of the sitemap). They stay on the site for visitors. */
+export const MIN_MODELS_FOR_INDEXED_SIZE = 3;
+export function thinSizeSlugs(): Set<string> {
+  return new Set(getSizes()
+    .filter((e) => new Set(e.uses.map((y) => `${y.make}|${y.model}`)).size < MIN_MODELS_FOR_INDEXED_SIZE)
+    .map((e) => e.size.slug));
+}
+
 export const yearRange = (m: Model) => (m.firstYear === m.lastYear ? `${m.firstYear}` : `${m.firstYear} to ${m.lastYear}`);
 export const sizeHref = (code: string) => `/sizes/${parseSize(code)!.slug}/`;
 export const yearHref = (y: { makeSlug: string; modelSlug: string; year: number }) => `/${y.makeSlug}/${y.modelSlug}/${y.year}/`;
